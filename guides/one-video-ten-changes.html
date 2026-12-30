@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>סרטון אחד, עשרה שינויים</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@400;600&display=swap">
+<style>
+:root{--t:#ffb52e;--bg:#120b05}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff6e6;color-scheme:dark;font:16px/1.5 Heebo,Arial,sans-serif;overflow:hidden;transition:background 1.4s}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:600 16px Heebo,Arial,sans-serif;color:inherit;background:none;border:0;min-height:44px;min-width:44px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.em canvas{touch-action:pan-y}
+</style></head><body>
+<canvas id="c" aria-label="קיר חלת דבש תלת־ממדי שמנגן את הסרטון"></canvas>
+<style>
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:6px;padding:10px max(16px,3vw);z-index:2}
+header b{font:700 30px/1 Karantina,Heebo,sans-serif;direction:ltr}#snd{margin-inline-start:auto}
+header button{padding:0 14px;background:#0007;border-radius:22px}
+</style>
+<header><b>Masterphub</b><button id="snd"></button><button id="lng"></button></header>
+<style>
+main{position:fixed;z-index:1;inset-inline-start:max(16px,4vw);top:0;bottom:84px;width:min(33vw,460px);display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+main>*{pointer-events:auto}
+h1{font:700 clamp(64px,8.6vw,150px)/.78 Karantina,Heebo,sans-serif;margin:0 0 18px;perspective:700px;text-wrap:balance;text-shadow:0 6px 30px #0009}
+h1 span{display:inline-block;transform-origin:50% 100%;animation:in .8s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes in{from{transform:rotateX(-110deg) translateZ(180px) scale(1.6);opacity:0}}
+main p{margin:0 0 14px;font-size:18px;text-shadow:0 1px 8px #000}
+#box{background:#000a;border-radius:14px;overflow:hidden}
+pre{margin:0;padding:14px 16px 4px;font:15px/1.5 Heebo,Arial,sans-serif;white-space:pre-wrap;max-height:26vh;overflow:auto;text-align:left}
+#cp{color:var(--t);padding:0 16px}#lk{display:grid;gap:8px}#lk a{display:flex;align-items:center;min-height:48px;padding:6px 18px;border-radius:14px;background:#000b;color:var(--t);font-weight:600;text-decoration:none;transition:.3s cubic-bezier(.2,1.6,.4,1)}#lk a:hover{background:var(--t);color:#1a0d00;transform:scale(1.04)}#lk a:focus-visible{outline:3px solid #fff}
+@media(max-width:820px),(max-aspect-ratio:1/1){main{inset-inline:16px;width:auto;top:calc(56vw + 70px);bottom:126px;justify-content:flex-start}h1{font-size:clamp(54px,16vw,100px);margin-bottom:10px}main p{font-size:16px;margin-bottom:10px}pre{max-height:19vh}}
+</style>
+<main><h1 id="h"></h1><p id="p"></p><div id="box"><pre id="q" dir="ltr"></pre><button id="cp"></button></div><div id="lk"></div></main>
+<style>
+nav{position:fixed;z-index:2;inset:auto 0 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+nav button{width:58px;height:62px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#ffffff26;font:700 30px/1 Karantina,Heebo,sans-serif;transition:.4s cubic-bezier(.2,1.6,.4,1)}
+nav button:hover{background:#ffffff55}
+nav button[aria-current=true]{background:var(--t);color:#1a0d00;transform:scale(1.2) rotate(360deg)}
+@media(max-width:820px){nav{inset-inline:14px}nav button{width:46px;height:50px;font-size:25px}}
+#ld{position:fixed;inset:0;display:grid;place-items:center;z-index:3;font:700 60px Karantina,sans-serif;pointer-events:none}
+</style>
+<nav id="n"></nav><div id="ld" role="status">0%</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ENV=[0,0,1,1,1,2,1,2,1,1,1,1,1,1,1,1,1,2,2,1,2,1,1,1,1,1,2,1,2,2,1,2,2,1,1,2,1,2,1,2,23,83,68,68,58,67,56,60,92,65,66,67,54,55,77,59,51,63,47,46,49,64,62,52,52,53,50,41,50,48,44,36,24,18,12,14,75,73,54,60,59,60,50,53,57,50,49,62,99,69,69,64,63,50,57,47,46,59,56,48,48,47,39,47,39,37,43,30,32,36,26,26,65,92,66,68,60,52,59,44,48,44,36,40,31,28,33,68,59,60,99,95,87,97,92,70,76,70,64,60,66,55,60,50,51,51,44,49,42,39,40,36,32,35,32,25,29,25,27,21,24,47,29,21,17,19,15,15,19,15,16,15,13,15,15,13,12,14,11,12,11,11,10,12,10,10,10,9,9,10,9,7,9,7,7,8,6,8,7,6,7,7,6,6,6,6,5,5,5,5,5,4,4,4,4,4,4,4,4,3,4,3,5,3,4,3,2,1,2,2,88,99,90,67,67,70,55,52,68,59]; // loudness of the guitar, 24 values a second
+const back='Go back to the first video in this chat, the evening one, and edit that one. ';
+// cell = place in atlas.mp4 (3x2). lens = the version shown under the pointer. org = where the break starts.
+const back2='Go back to the first video in this chat, the evening one in the room with the laptop, and edit that one. ';
+const S=[
+{cell:0,lens:1,c:'#ffb52e',bg:'#120b05',org:[-1.3,-2],amp:5,sw:0,
+ he:['סרטון אחד, עשרה שינויים','מעלים סרטון לג׳מיני, ומשנים דבר אחד בכל הודעה. כל השאר נשאר. עברו עם העכבר או האצבע על הסרטון והציצו לבוקר.'],
+ en:['One video, ten changes','Upload a clip to Gemini and change one thing per message. The rest stays put. Move over the video to peek at the morning.']},
+{cell:1,lens:0,c:'#ff9a5c',bg:'#2b1220',org:[-8,3],amp:4,sw:.5,
+ he:['מחליפים אור','הערב הפך לבוקר. אותה פריטה, אותן אצבעות. העדשה מחזירה את הלילה.'],
+ en:['Swap the light','Evening became morning. Same strumming, same fingers. The lens brings back the night.'],
+ q:'Edit this video. Change only the light: early morning, low warm sun coming through the window on the left, long soft shadows on the desk. The window shows a bright morning sky. Keep his face, clothes, guitar, movements, camera and sound exactly as they are. Do not change anything else.'},
+{cell:2,lens:0,c:'#ff5fa2',bg:'#0b1238',org:[0,0],amp:3,sw:3.4,
+ he:['עפים לגג','החדר נעלם, הוא ממשיך לנגן. הטריק בשורה אחת: להתאים את האור עליו למקום החדש.'],
+ en:['Fly to the roof','The room is gone, he keeps playing. The trick is one line: match the light on him to the new place.'],
+ q:back+'Change only the place: he sits at the same desk on a flat city rooftop at dusk, string lights above, water tanks and low buildings behind him. Match the light on him to the new place. Keep his face, clothes, guitar, desk, movements, camera and sound exactly as they are. Do not change anything else.'},
+{cell:3,lens:0,c:'#35e0c8',bg:'#04211f',org:[5.6,-2.6],amp:-4.5,sw:-1.2,
+ he:['המחשב נעלם','אומרים מה להעלים, ובמה למלא את החור. הספל נשאר, כי ביקשנו.'],
+ en:['Vanish the laptop','Say what to remove and what fills the gap. The mug stays because we asked.'],
+ q:back+'Remove only the laptop from the desk, for the whole video. Fill the space with the same wooden desk surface and the same dark wall behind it. The red mug stays in its place. Keep his face, clothes, guitar, movements, light, camera and sound exactly as they are. Do not change anything else.'},
+{cell:4,lens:0,c:'#ffc21a',bg:'#2a1700',org:[2.8, -1.6],amp:8,sw:1.6,
+ he:['הספל הופך לדבש', 'חפץ אחד מתחלף באותו מקום. בקשו גם מה האור עושה לו, והוא נראה שייך לשולחן.'],
+ en:['The mug turns to honey', 'One object swapped in the same spot. Say what the light does to it, and it belongs on the desk.'],
+ q:back2+'Replace only the red mug with a glass jar of golden honey, same place and similar size. The honey catches the warm light and throws a small golden glow on the desk. Keep his face, clothes, guitar, laptop, movements, camera and sound exactly as they are. Do not change anything else.'},
+{cell:5,lens:0,c:'#5b8cff',bg:'#060d2e',org:[-2.6, 0.4],amp:6,sw:-1.4,
+ he:['מלבישים קטיפה', 'בגד חדש, אותו איש. כשמחליפים בגד, כותבים במפורש שהזקן, המשקפיים והכובע נשארים.'],
+ en:['Dress him in velvet', 'New clothes, same man. When you swap an outfit, name the beard, glasses and hat as things that stay.'],
+ q:back2+'Change only his clothes: he now wears a dark blue velvet stage jacket with thin gold embroidery on the collar and sleeves, over a black shirt. Keep his face, beard, glasses, hat, guitar, laptop, mug, movements, camera and sound exactly as they are. Do not change anything else.'},
+{cell:6,lens:0,c:'#ffe14a',bg:'#1d1200',org:[-1.3, -2],amp:11,sw:2.6,
+ he:['תווים מהמיתרים', 'אפקט שקשור לתנועה: מתי הוא מתחיל, לאן הוא טס, איפה הוא נעלם, ואיזה אור הוא זורק.'],
+ en:['The notes escape', 'An effect tied to a movement: when it starts, where it flies, where it fades, and the light it casts.'],
+ q:back2+'Add only one effect: every time he strums, small glowing golden musical notes fly off the guitar strings, swirl up around him in depth, some passing close to the camera, and fade out near the ceiling. They cast a soft golden light on his face and the guitar. Keep his face, clothes, guitar, laptop, mug, movements, camera and sound exactly as they are. Do not change anything else.'},
+{cell:7,lens:0,c:'#7dff6a',bg:'#06210c',org:[-6, -4],amp:-6,sw:3,
+ he:['המצלמה ממריאה', 'מתארים מסלול: איפה מתחילים, איך זזים, איפה נגמרים. שימו לב לפתיחה: נכנסה גיטרה שנייה. בפעם הבאה נוסיף שיש רק אחת.'],
+ en:['The camera takes off', 'Describe a path: where it starts, how it moves, where it ends. Look at the opening: a second guitar slipped in. Next time we will add that there is only one.'],
+ q:back2+'Change only the camera: start low and close beside the guitar strings, then rise in one smooth arc around him to a high angle above the desk. Keep his face, clothes, guitar, laptop, mug, light, movements and sound exactly as they are. Do not change anything else.'},
+{cell:8,lens:0,c:'#ff7ac0',bg:'#2a0a22',org:[5, 2.5],amp:10,sw:-2.6,
+ he:['חולצה וגיטרה מצמר', 'בניסיון הראשון הכול נהיה צמר, אבל הפנים הפכו למישהו אחר. תיארנו את הפנים במילים, והן נשמרו. המחיר: החדר נשאר כמו שהיה.'],
+ en:['Shirt and guitar in wool', 'On the first try everything turned to wool, and the face became someone else. We described the face in words and it stayed. The price: the room stayed as it was.'],
+ q:back2+'Change only the visual style: the whole scene is now handmade needle-felted wool, with visible fibers, a felt guitar with yarn strings, and a miniature felt room with real depth. His face stays exactly his: a long thin light grey goatee on the chin only, made of grey wool, clean-shaven upper lip with no mustache, clean-shaven cheeks, dark curly hair with grey in it, black glasses, straw hat. Keep the composition, movements, camera, light and sound exactly as they are. Do not change anything else.'},
+{cell:9,lens:0,c:'#8fd3ff',bg:'#04141f',org:[-7, 2.5],amp:7,sw:1.8,
+ he:['סערה בחלון', 'משנים את מה שבחוץ, וכותבים מה זה עושה בפנים: הברק מאיר לרגע את החדר ואת הפנים.'],
+ en:['Storm at the window', 'Change what is outside, and say what it does inside: the lightning lights the room and his face for a moment.'],
+ q:back2+'Change only the weather outside: a heavy rainstorm behind the window on the left, raindrops running down the glass, and two distant lightning flashes that light the room and his face for a moment. It is dry inside. Keep his face, clothes, guitar, laptop, mug, movements, camera and sound exactly as they are. Do not change anything else.'},
+{cell:10,lens:0,c:'#ffb52e',bg:'#1c0f04',org:[1, -3],amp:8,sw:-1.6,
+ he:['ומה קורה אחר כך?', 'מבקשים את ההמשך, לפי הסדר. קיבלנו עוד עשר שניות אחרי המקור. הספל עבד. הגיטרה לא: היא נשארה בידיים, ושנייה הופיעה ליד השולחן.'],
+ en:['And then what?', 'Ask for what happens next, in order. We got ten more seconds after the original. The mug worked. The guitar did not: it stayed in his lap, and a second one appeared by the desk.'],
+ q:'Go back to the first video in this chat, the evening one in the room with the laptop. Continue that one: show the next ten seconds. He lets the last chord ring, leans the guitar against the desk, picks up the red mug with one hand, takes a slow sip, and smiles at the window. One continuous shot, no talking. Keep his face, beard, clothes, hat, laptop, room, light and camera exactly as they are.'},
+{cell:11,lens:1,c:'#ff4b2e',bg:'#2a0806',org:[-3, 2],amp:9,sw:0.8,
+ he:['ומה עשתה מטא?', 'אותו סרטון, אותה בקשה לאור בוקר. מטא צילמה מחדש: פנים אחרות, גיטרה אחרת, צליל אחר. מתחת לעדשה: ג׳מיני. בדקנו שם שתי בקשות, ובשתיהן יצא סרטון חדש.'],
+ en:['And Meta?', 'Same clip, same morning request. Meta shot it again: another face, guitar and sound. Under the lens: Gemini. We tried two requests there, and both came back as a new video.']},
+{cell:6,lens:8,c:'#ffb52e',bg:'#120b05',org:[-1.3,-2],amp:9,sw:-2.8,
+ he:['עכשיו תורכם','קחו סרטון שלכם, ושינוי אחד. עוד דברים מוכנים באתר:'],
+ en:['Your turn','Take a clip of yours, and one change. More, ready on the site:'],
+ a:[['he/make-30-second-video-gemini-three-scenes-he','guides.html?slug=make-30-second-video-gemini-three-scenes','סרטון של 30 שניות משלוש סצנות','A 30-second video from three scenes'],['packs/one-video-30-worlds-style-conversion','','30 סגנונות לאותו סרטון','30 styles for one video'],['packs/camera-moves-for-ai-video','','10 תנועות מצלמה','10 camera moves'],['packs/gemini-omni-video-edits','','עוד בקשות עריכה לג׳מיני','More Gemini edit requests']]}];
+const UI={he:['להעתיק את הבקשה','הועתק','צליל','שקט','English'],en:['Copy the prompt','Copied','Sound','Mute','עברית']};
+let FE=null;try{FE=frameElement}catch{}
+let L=FE?.dataset.lang||'he',k=0;
+const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;
+const col=h=>new THREE.Color(h);
+
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.LinearSRGBColorSpace;THREE.ColorManagement.enabled=false;
+const scene=new THREE.Scene,cam=new THREE.PerspectiveCamera(40,1,.1,200);cam.position.z=20;
+scene.background=col(S[0].bg);scene.fog=new THREE.Fog(S[0].bg,18,75);
+const tex=new THREE.VideoTexture(v);tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
+const env=new THREE.DataTexture(new Uint8Array(ENV.flatMap(e=>[e*2.5,0,0,255])),ENV.length,1);env.wrapS=THREE.RepeatWrapping;env.magFilter=THREE.LinearFilter;env.needsUpdate=true;
+
+// the wall: every tile is a real hexagonal block carrying its own piece of the video
+const r=.3,W=16,H=9,off=[],rnd=[];
+for(let j=0;j*r*1.5<=H-r;j++)for(let i=0;i*r*1.732<=W-r;i++){off.push(-W/2+r+i*r*1.732+(j%2)*r*.866,-H/2+r+j*r*1.5);rnd.push(Math.random(),Math.random(),Math.random(),Math.random())}
+const cyl=new THREE.CylinderGeometry(r*.975,r*.975,.26,6).rotateX(Math.PI/2),g=new THREE.InstancedBufferGeometry;
+g.index=cyl.index;g.attributes=cyl.attributes;g.instanceCount=off.length/2;
+g.setAttribute('aO',new THREE.InstancedBufferAttribute(new Float32Array(off),2));
+g.setAttribute('aR',new THREE.InstancedBufferAttribute(new Float32Array(rnd),4));
+const U={V:{value:tex},E:{value:env},A:{value:0},B:{value:0},LC:{value:1},P:{value:1},I:{value:1},T:{value:0},VT:{value:0},M:{value:new THREE.Vector2(3,0)},LR:{value:0},O:{value:new THREE.Vector2},AM:{value:0},SW:{value:0},C:{value:col(S[0].c)},BG:{value:scene.background}};
+const mat=dim=>new THREE.ShaderMaterial({uniforms:{...U,D:{value:dim}},side:THREE.DoubleSide,vertexShader:`
+attribute vec2 aO;attribute vec4 aR;uniform sampler2D E;uniform float P,I,T,VT,LR,AM,SW;uniform vec2 M,O;
+varying vec2 u;varying float vp,vl,vf,vy;varying vec3 n,w;
+mat3 rot(vec3 a,float t){float c=cos(t),s=sin(t),o=1.-c;return mat3(o*a.x*a.x+c,o*a.x*a.y+a.z*s,-a.y*s,o*a.x*a.y-a.z*s,o*a.y*a.y+c,a.x*s,a.y*s,-a.x*s,c);}
+void main(){
+ float d=distance(aO,O);vp=smoothstep(0.,1.,clamp(P*1.8-d/17.*.7-aR.x*.1,0.,1.));
+ vl=smoothstep(LR,LR*.62,distance(aO,M)+aR.x*.3)*step(.1,LR);
+ float s=sin(3.14159*vp),ls=sin(3.14159*vl);
+ mat3 m=rot(normalize(vec3(aR.y-.5,aR.z-.5,0.)+.001),6.28318*(vp+vl)+I*9.*aR.x);
+ vec3 q=m*position;n=m*normal;vf=step(.5,normal.z);
+ vec2 c=aO+normalize(aO-O+.001)*s*AM*(.4+aR.w);float a=s*SW*(.5+.8*aR.x);
+ c=O+mat2(cos(a),sin(a),-sin(a),cos(a))*(c-O);
+ q+=vec3(c,s*(1.+aR.x*8.)+ls*(.8+aR.y));
+ float e=texture2D(E,vec2(VT/10.-distance(aO,vec2(-1.3,-2.))*.006,.5)).r;
+ q.z+=e*e*1.1*exp(-distance(aO,vec2(-1.3,-2.))*.22)+sin(T*1.1+aO.x*.5+aO.y*.8)*.08;
+ q+=(aR.xyz-vec3(.5,.5,.2))*vec3(60.,40.,34.)*I*I;
+ u=(aO+position.xy)/vec2(16.,9.)+.5;vec4 W=modelMatrix*vec4(q,1.);w=W.xyz;vy=q.y;gl_Position=projectionMatrix*viewMatrix*W;}`,
+fragmentShader:`
+uniform sampler2D V;uniform float A,B,LC,D;uniform vec3 C,BG;varying vec2 u;varying float vp,vl,vf,vy;varying vec3 n,w;
+vec3 cell(float c){vec2 q=clamp(u,.004,.996);return texture2D(V,vec2((mod(c+.01,4.)-.01+q.x)/4.,1.-(floor(c/4.+.01)+1.-q.y)/3.)).rgb;}
+void main(){vec3 N=normalize(n);float f=max(N.z,0.),sp=pow(max(dot(reflect(normalize(vec3(.4,-.6,-1.)),N),vec3(0.,0.,1.)),0.),18.);
+ float c=vl>.5?LC:(vp>.5?B:A);
+ vec3 k=vf>.5?cell(c)*(.35+.68*f):C*(.16+.6*abs(N.z)+.35*max(N.y,0.));
+ float busy=sin(3.14159*vp)+sin(3.14159*vl);k+=mix(C,vec3(1.),.5)*sp*min(busy,1.)*.7;
+ if(D>0.)k=mix(BG,k,D*smoothstep(4.,-4.5,vy));
+ gl_FragColor=vec4(k,1.);}`});
+const G=new THREE.Group,wall=new THREE.Mesh(g,mat(0)),mir=new THREE.Mesh(g,mat(.4));wall.frustumCulled=mir.frustumCulled=false;mir.scale.y=-1;mir.position.y=-9.5;G.add(wall,mir);scene.add(G);
+
+// honeycomb tunnel behind and gold dust in front
+const rings=[...Array(16)].map((_,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(17,.16+i%3*.12,6,6),new THREE.MeshBasicMaterial({color:S[0].c}));m.position.z=-i*7;scene.add(m);return m});
+const dn=700,dp=new Float32Array(dn*3).map((_,i)=>(Math.random()-.5)*[44,28,44][i%3]),dg=new THREE.BufferGeometry;dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const hx=document.createElement('canvas');hx.width=hx.height=32;{const x=hx.getContext('2d');x.fillStyle='#fff';x.beginPath();for(let i=0;i<6;i++)x.lineTo(16+14*Math.sin(i*Math.PI/3),16+14*Math.cos(i*Math.PI/3));x.fill()}
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:S[0].c,size:.16,map:new THREE.CanvasTexture(hx),transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
+
+let tall=false,base=.0;
+function fit(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ tall=w<=820||w<=h;const vh=2*20*Math.tan(Math.PI/9),vw=vh*w/h,side=L=='he'?-1:1;
+ const s=tall?vw*.95/16:Math.min(vw*.55/16,vh*.74/9);G.scale.setScalar(s);
+ G.position.set(tall?0:side*(vw/2-s*8-vw*.035),tall?vh/2-s*4.5-vh*64/h:vh*.035,0);base=tall?0:-side*.2;mir.visible=!tall}
+addEventListener('resize',fit);
+
+const ptr=new THREE.Vector2,ray=new THREE.Raycaster,pl=new THREE.Plane,hit=new THREE.Vector3;let last=-1e9,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2;if(e.target==$('c'))last=performance.now()});
+$('c').addEventListener('pointerdown',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2;last=performance.now()});
+
+function text(){const s=S[k],[t,p]=s[L];document.documentElement.lang=L;document.documentElement.dir=L=='he'?'rtl':'ltr';
+ $('h').replaceChildren(...t.split(' ').flatMap((w,i)=>{const e=document.createElement('span');e.textContent=w;e.style.animationDelay=i*.09+.25+'s';return[e,' ']}));
+ $('p').textContent=p;$('box').hidden=!s.q;$('lk').replaceChildren(...(s.a||[]).map(([h,e,a,b])=>{const x=document.createElement('a');x.href='https://masterphub.io/'+(L=='en'&&e||h);x.target='_blank';x.rel='noopener';x.textContent=L=='he'?a:b;return x}));$('q').textContent=s.q||'';$('q').scrollTop=0;$('cp').textContent=UI[L][0];$('snd').textContent=UI[L][v.muted?2:3];$('lng').textContent=UI[L][4];
+ [...$('n').children].forEach((b,i)=>{b.setAttribute('aria-current',i==k);b.setAttribute('aria-label',S[i][L][0]);if(i>=S.length-2)b.textContent=i==S.length-1?(L=='he'?'עוד':'More'):L=='he'?'מטא':'Meta'})}
+function go(i){i=(i+S.length)%S.length;if(i==k)return;const s=S[i];U.A.value=U.P.value>.5?U.B.value:U.A.value;U.B.value=s.cell;U.P.value=0;U.O.value.set(...s.org);U.AM.value=calm?0:s.amp;U.SW.value=calm?0:s.sw;k=i;U.LC.value=s.lens;
+ document.documentElement.style.setProperty('--t',s.c);document.body.style.background=s.bg;text()}
+$('n').innerHTML=S.map((s,i)=>`<button id="s${i}">${i||'▶'}</button>`).join('');
+$('n').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.id.slice(1))};
+$('lng').onclick=()=>{if(FE?.dataset.other){parent.location.href=FE.dataset.other;return}L=L=='he'?'en':'he';text();fit()};
+$('snd').onclick=()=>{v.muted=!v.muted;v.play().catch(()=>{});text()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(S[k].q)}catch{getSelection().selectAllChildren($('q'));document.execCommand('copy')}$('cp').textContent=UI[L][1]};
+addEventListener('keydown',e=>{if(FE&&/Down|Up/.test(e.key))return;const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,ArrowLeft:L=='he'?1:-1,ArrowRight:L=='he'?-1:1}[e.key];if(d){e.preventDefault();go(k+d)}});
+let wl=0;addEventListener('wheel',e=>{if(FE||e.target.closest('pre')||Math.abs(e.deltaY)<12||performance.now()-wl<1100)return;wl=performance.now();go(k+Math.sign(e.deltaY))},{passive:true});
+
+let t0=performance.now(),ready=false;const cc=col('#000');
+function frame(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;U.T.value+=calm?0:dt;const T=U.T.value;
+ U.VT.value=v.currentTime||0;U.P.value=Math.min(1,U.P.value+dt/(calm?.4:2.1));if(ready)U.I.value=calm?0:Math.max(0,U.I.value-dt/2.4);
+ const s=S[k],e=1-Math.exp(-dt*2.2);scene.background.lerp(cc.set(s.bg),e);scene.fog.color.copy(scene.background);U.C.value.lerp(cc.set(s.c),e);dust.material.color.copy(U.C.value);
+ ptr.x+=(tx-ptr.x)*e*2;ptr.y+=(ty-ptr.y)*e*2;const kick=Math.sin(Math.PI*U.P.value);
+ G.rotation.set(-ptr.y*.13,base+ptr.x*.2+kick*.35*Math.sign(s.sw||1)*(calm?0:1),0);cam.position.z=20+kick*(calm?0:3);
+ rings.forEach((m,i)=>{m.position.z+=dt*(calm?0:3+kick*46);if(m.position.z>18)m.position.z-=112;m.rotation.z=m.position.z*.03+ptr.x*.2;m.material.color.copy(U.C.value).multiplyScalar(.75)});
+ dust.rotation.y=T*.03+ptr.x*.1;dust.rotation.x=ptr.y*.08;dust.position.z=kick*6;
+ // the lens follows the pointer, or wanders by itself so the trick is seen
+ let mx=Math.sin(T*.55)*5.2,my=Math.sin(T*.83+1)*2.4;
+ if(now-last<3500){ray.setFromCamera(cc2.set(tx,ty),cam);pl.setFromNormalAndCoplanarPoint(hit.set(0,0,1).applyQuaternion(G.quaternion),G.position);if(ray.ray.intersectPlane(pl,hit)){G.worldToLocal(hit);mx=hit.x;my=hit.y}}
+ U.M.value.x+=(mx-U.M.value.x)*e*2.4;U.M.value.y+=(my-U.M.value.y)*e*2.4;
+ const lr=U.I.value>.05||kick>.3?0:2.5;U.LR.value+=(lr-U.LR.value)*e*1.6;
+ R.render(scene,cam);requestAnimationFrame(frame)}
+const cc2=new THREE.Vector2;
+if(FE)document.body.classList.add('em');
+text();fit();requestAnimationFrame(frame);
+
+(async()=>{const q=await fetch('https://cdn.jsdelivr.net/gh/stavjadam-collab/masterphub-auto-videos@37be8d86fe6d3c9d1bc67ea624d5148644366063/guides/one-video-ten-changes.mp4'),n=+q.headers.get('content-length')||6912129,rd=q.body.getReader(),b=[];let got=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);got+=value.length;$('ld').textContent=Math.min(99,Math.round(got/n*100))+'%'}
+ v.src=URL.createObjectURL(new Blob(b,{type:q.headers.get('content-type')||'video/mp4'}));
+ v.onplaying=()=>{ready=true;$('ld').hidden=true;$('ld').style.display='none'};
+ v.play().catch(()=>{$('ld').textContent='▶';addEventListener('pointerdown',()=>v.play(),{once:true})})
+})().catch(()=>{$('ld').textContent=L=='he'?'הסרטון לא נטען. רעננו את העמוד':'Video did not load. Refresh the page'});
+}</script></body></html>
